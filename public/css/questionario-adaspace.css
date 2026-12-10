@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+/* AdaSpace: estilos isolados, sem modificar o CSS global do sistema. */
+.ada-questionario{--ada-ink:#30211a;--ada-plum:#30211a;--ada-pink:#a66b50;--ada-soft:#fbf6ee;--ada-line:#f1e2d4;margin:0;min-height:100vh;background:#fbf6ee;color:var(--ada-ink);font:400 14px/1.55 'DM Sans',Arial,sans-serif}
+.ada-questionario *{box-sizing:border-box}
+.ada-questionario button,.ada-questionario select{font:inherit}
+.ada-questionario button{cursor:pointer}
+.ada-questionario .ada-site-header{height:85px;display:flex;justify-content:space-between;align-items:center;padding:11px clamp(20px,4vw,66px);background:#fff;border-bottom:1px solid #f6ece0}
+.ada-brand{display:inline-flex;gap:13px;align-items:center;color:var(--ada-ink);text-decoration:none;font:600 27px/1 'Playfair Display',Georgia,serif}
+.ada-brand img{width:56px;height:56px;object-fit:contain}
+.ada-brand small{display:block;font:700 8px/2 'DM Sans',Arial,sans-serif;letter-spacing:2px}
+.ada-brand-accent{color:#a66b50}
+.ada-header-motto,.ada-kicker{font-size:10px;font-weight:700;letter-spacing:2.1px;text-transform:uppercase}
+.ada-header-motto{color:#854731}.ada-header-motto span{color:var(--ada-pink);margin-right:6px}
+.ada-main{padding:35px 28px 55px}
+.ada-shell{display:grid;grid-template-columns:minmax(290px,40%) minmax(0,60%);width:min(1190px,100%);min-height:730px;margin:auto;background:#fff;border:1px solid #f1e2d4;border-radius:25px;overflow:hidden;box-shadow:0 16px 46px rgba(73, 53, 45,.065)}
+.ada-aside{position:relative;overflow:hidden;background: #49352d;color:white}
+.ada-aside:before{content:"";position:absolute;inset:16px;border:1px solid rgba(234, 215, 197,.19);border-radius:22px;pointer-events:none}
+.ada-aside-inner{position:relative;min-height:730px;height:100%;display:flex;flex-direction:column;padding:38px 42px 42px}
+.ada-aside .ada-kicker{font-size:10px;color:#f6ece0}
+.ada-logo-wrap{display:grid;place-items:center;min-height:315px;flex:1}
+.ada-feature-logo{width:min(100%,350px);height:auto;max-height:375px;object-fit:contain;filter:drop-shadow(0 16px 27px rgba(48, 33, 26,.15))}
+.ada-welcome-copy{margin-top:auto;padding-top:15px}
+.ada-welcome-copy h1{font:600 clamp(33px,3.2vw,47px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-1.4px;margin:11px 0 16px}
+.ada-welcome-copy em,.ada-step-title em{font-weight:500;color:#c6a188}
+.ada-aside-description{max-width:310px;color:#ead7c5;font-size:13px}
+.ada-panel{min-width:0;padding:58px clamp(28px,5.4vw,75px) 55px}
+.ada-panel-inner{max-width:545px;margin:0 auto}
+.ada-pink{color:#985337}
+.ada-pink span{font-size:15px;margin-right:9px}
+.ada-progress-header{display:flex;justify-content:space-between;gap:10px;margin-top:53px;margin-bottom:10px;color:#654536;font-size:11px;font-weight:600}
+.ada-progress{height:7px;background:#f1e2d4;border-radius:20px;overflow:hidden}
+.ada-progress-fill{display:block;width:33.333%;height:100%;border-radius:20px;background: #934b35;transition:width .2s}
+.ada-step{margin-top:48px}
+.ada-step[hidden],.ada-questionario [hidden]{display:none!important}
+.ada-step-eyebrow{color:#985337;font-size:10px;font-weight:700;letter-spacing:2px}
+.ada-step-eyebrow span{color:#a66b50;margin:0 8px}
+.ada-step-title{margin:17px 0 13px;font:600 clamp(36px,3.7vw,52px)/1.12 'Playfair Display',Georgia,serif;letter-spacing:-1.6px}
+.ada-step-title em{color:#a66b50}
+.ada-step-description{margin:0 0 38px;color:#985337;max-width:470px;line-height:1.8}
+.ada-fieldset{padding:0;margin:0;border:0;min-width:0}
+.ada-fieldset legend{display:block;width:100%;margin-bottom:18px;padding:0;font-size:13px;font-weight:700;color:var(--ada-ink)}
+.ada-legend-help{color:#ad866f;font-weight:400;font-size:12px}
+.ada-field-help{display:block;color:#985337;font-size:12px;margin:-5px 0 12px}
+.ada-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ada-option{display:flex;align-items:center;gap:10px;min-height:58px;padding:13px 15px;border:1px solid var(--ada-line);border-radius:9px;background:#fff;cursor:pointer;font-size:12px;line-height:1.35;transition:background .16s,border-color .16s}
+.ada-option:hover{border-color:#c6a188;background:#fffcf7}
+.ada-option:has(input:checked){background:#f6ece0;border-color:#c6a188;box-shadow:inset 0 0 0 1px #c6a188}
+.ada-option:focus-within{outline:2px solid #985337;outline-offset:2px}
+.ada-option input{appearance:none;-webkit-appearance:none;flex:none;width:17px;height:17px;border:1px solid #dbc0ab;border-radius:50%;background:#fff;margin:0;display:grid;place-items:center;cursor:pointer}
+.ada-option input[type=checkbox]{border-radius:5px}
+.ada-option input:checked{border-color:#985337;background:#985337}
+.ada-option input:checked:before{content:'✓';font:700 12px/1 Arial,sans-serif;color:white}
+.ada-option input:focus-visible{outline:2px solid #985337;outline-offset:3px}
+.ada-options-areas{gap:9px}
+.ada-options-areas .ada-option{min-height:44px;padding:8px 11px;font-size:11.5px}
+.ada-note{margin:23px 0 0;background:#fbf6ee;color:#a66b50;font-size:11px;padding:13px 15px;border-radius:7px}
+.ada-note span{color:#ad866f;margin-right:6px}
+.ada-fieldset select{display:block;width:100%;height:52px;border:1px solid #ead7c5;border-radius:8px;background:#fff;color:var(--ada-ink);padding:0 15px;outline-offset:3px}
+.ada-fieldset select:focus{outline:2px solid #854731}
+.ada-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:24px}
+.ada-next{border:0;border-radius:8px;padding:14px 20px;min-height:48px;background:#654536;color:white;font-weight:700;font-size:12px}
+.ada-next:hover{background:#49352d}
+.ada-next:focus-visible,.ada-back:focus-visible{outline:3px solid #ad866f;outline-offset:3px}
+.ada-back{background:none;border:1px solid #ead7c5;border-radius:8px;color:var(--ada-ink);min-height:48px;padding:12px 18px}
+.ada-alert,.ada-validation{padding:12px 15px;background:#fff0f3;color:#854731;border:1px solid #dbc0ab;border-radius:7px;margin-top:22px}
+@media(max-width:920px){.ada-shell{grid-template-columns:34% 66%}.ada-aside-inner{padding:28px 25px}.ada-panel{padding:42px 30px}.ada-feature-logo{width:100%}.ada-welcome-copy h1{font-size:32px}.ada-options{gap:8px}.ada-option{padding:10px;font-size:11px}}
+@media(max-width:690px){.ada-site-header{height:75px;padding:8px 18px}.ada-brand{font-size:23px}.ada-brand img{width:45px;height:45px}.ada-header-motto{font-size:8px;letter-spacing:.7px}.ada-main{padding:16px 12px 40px}.ada-shell{display:block;border-radius:18px}.ada-aside-inner{min-height:0;padding:20px 24px;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}.ada-aside .ada-aside-inner>.ada-kicker{grid-column:1/-1;margin:0}.ada-aside:before{inset:9px}.ada-logo-wrap{min-height:0}.ada-feature-logo{width:115px;height:130px}.ada-welcome-copy{padding:0}.ada-welcome-copy h1{font-size:24px;letter-spacing:-.5px;margin:8px 0}.ada-welcome-copy .ada-kicker{font-size:8px;letter-spacing:.6px}.ada-aside-description{display:none}.ada-panel{padding:30px 22px 35px}.ada-progress-header{margin-top:32px}.ada-step{margin-top:33px}.ada-step-title{font-size:35px}.ada-step-description{margin-bottom:25px}}
+@media(max-width:430px){.ada-options{grid-template-columns:1fr}.ada-options-areas{grid-template-columns:repeat(2,minmax(0,1fr))}.ada-options-areas .ada-option{font-size:10px;padding:9px 7px;gap:6px}.ada-options-areas .ada-option input{width:15px;height:15px}.ada-panel{padding:28px 16px}.ada-actions{flex-wrap:wrap}.ada-next{flex:1}.ada-aside-inner{grid-template-columns:95px 1fr}.ada-feature-logo{width:95px;height:105px}.ada-welcome-copy h1{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.ada-questionario *{transition:none!important}}
+
+.ada-panel :is(input, select, button, a):focus-visible {
+    outline: 2px solid #934b35;
+    outline-offset: 3px;
+}

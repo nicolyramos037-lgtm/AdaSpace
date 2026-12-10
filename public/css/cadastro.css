@@ -1,0 +1,189 @@
+body {
+    margin: 0;
+    background: #ecd4ad;
+    color: #49352d;
+    font-family: Georgia, serif;
+    line-height: 1.5;
+}
+
+.cadastro-frame {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: start;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.cadastro-arte {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* A mesma imagem, recortada no contorno da mariposa, mantém a posição original. */
+.cadastro-frame::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: url("../img/cadastro/tela-cadastro.png") center / 100% 100% no-repeat;
+    clip-path: polygon(68.72% 17.03%, 70.10% 16.94%, 72.03% 17.59%, 74.03% 19.06%, 75.28% 20.44%, 76.17% 19.06%, 76.93% 17.31%, 77.35% 14.92%, 77.14% 12.43%, 77.21% 10.04%, 77.49% 7.00%, 77.69% 7.09%, 77.49% 10.22%, 77.56% 13.26%, 77.69% 15.93%, 77.62% 18.78%, 78.52% 19.52%, 80.66% 17.50%, 82.39% 15.19%, 84.19% 13.54%, 86.26% 12.15%, 86.81% 12.25%, 87.29% 13.44%, 87.64% 15.47%, 87.57% 17.40%, 87.22% 19.43%, 86.53% 21.45%, 85.84% 22.65%, 86.33% 23.48%, 86.40% 24.86%, 86.05% 26.61%, 85.36% 28.55%, 84.25% 30.02%, 83.22% 30.76%, 82.60% 33.06%, 81.56% 35.17%, 79.77% 36.65%, 78.04% 37.48%, 76.17% 37.29%, 74.86% 36.74%, 73.96% 35.64%, 73.55% 34.90%, 72.79% 35.54%, 71.55% 35.82%, 70.23% 35.64%, 69.13% 34.81%, 68.23% 33.79%, 67.68% 32.60%, 67.47% 31.49%, 67.82% 30.39%, 68.65% 29.37%, 69.61% 28.36%, 70.93% 26.80%, 72.10% 25.51%, 73.20% 24.86%, 74.93% 23.76%, 75.97% 22.74%, 76.31% 21.45%, 75.48% 20.72%, 73.90% 19.43%, 71.96% 18.23%, 70.23% 17.50%, 68.85% 17.59%);
+    pointer-events: none;
+}
+
+/* A caixa funcional cobre o formulário impresso na arte. */
+.cadastro-form {
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    gap: clamp(7px, 1.5svh, 14px);
+    width: max(45%, min(420px, calc(100% - 32px)));
+    min-height: 66.3svh;
+    margin: 20.6svh auto 12px;
+    padding: clamp(16px, 2vw, 32px);
+    border: 1px solid #dfccba;
+    border-radius: 12px;
+    background: #fffcf7;
+    box-shadow: 0 5px 16px #49352d1f;
+}
+
+.cadastro-campo {
+    display: grid;
+    gap: 6px;
+}
+
+.cadastro-campo label {
+    font-weight: 700;
+}
+
+.cadastro-campo :is(input, select) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #9b8270;
+    border-radius: 7px;
+    background: #fbf6ee;
+    color: inherit;
+    font: inherit;
+}
+
+.cadastro-campo select {
+    cursor: pointer;
+}
+
+.cadastro-form :is(input, select, button, a):focus-visible {
+    outline: 2px solid #49352d;
+    outline-offset: 3px;
+}
+
+.cadastro-enviar {
+    justify-self: start;
+    min-height: 44px;
+    padding: 8px 22px;
+    border: 1px solid #49352d;
+    border-radius: 7px;
+    background: #49352d;
+    color: #fffcf7;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cadastro-enviar:hover {
+    background: #6f402e;
+}
+
+.cadastro-login {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid #eadcd0;
+    line-height: 1.45;
+}
+
+.cadastro-login a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #49352d;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.cadastro-mensagem {
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid #b96a68;
+    border-radius: 6px;
+    background: #fff1ed;
+    color: #742f30;
+}
+
+.cadastro-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .cadastro-enviar {
+        justify-self: stretch;
+    }
+}
+
+.cadastro-form {
+    border-block-start: 4px double #765849;
+}
+
+.cadastro-form :is(input, select, button, a):focus-visible {
+    outline: 2px solid #934b35;
+    outline-offset: 3px;
+}
+
+@media (max-width: 920px), (max-height: 660px) {
+    .cadastro-frame {
+        box-sizing: border-box;
+        display: grid;
+        align-content: start;
+        justify-items: center;
+        min-height: 100svh;
+        padding: 1.5rem 1rem 2rem;
+        aspect-ratio: auto;
+        background: #f6ebdd;
+    }
+
+    .cadastro-frame::after,
+    .cadastro-arte {
+        display: none;
+    }
+
+    .cadastro-hidden {
+        position: static;
+        width: min(100%, 28rem);
+        height: auto;
+        margin: 0;
+        padding: clamp(4.75rem, 16vw, 8rem) 0 1rem;
+        overflow: visible;
+        clip-path: none;
+        background: url('../img/logo-aquarela.png') center top / auto clamp(4.25rem, 14vw, 7rem) no-repeat;
+        text-align: center;
+        white-space: normal;
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+        line-height: 1.1;
+    }
+
+    .cadastro-form {
+        width: min(100%, 28rem);
+        min-height: 0;
+        margin: 0 auto;
+        padding: 1.25rem;
+    }
+}

@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(?:[.]git|config|controllers|dao|database|models|tests)(?:/|$) - [F,END,NC]
+<FilesMatch "^(?:[.]gitignore|.*[.]zip)$">
+    Require all denied
+</FilesMatch>

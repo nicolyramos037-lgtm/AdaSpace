@@ -1,0 +1,45 @@
+.story-card[data-flip-ready] {
+    perspective: 1100px;
+}
+
+.story-card[data-flip-ready] .story-turn {
+    display: grid;
+}
+
+.story-card[data-flip-ready] .story-turn {
+    transform-style: preserve-3d;
+    transition: transform 560ms cubic-bezier(.22, .7, .24, 1);
+}
+
+.story-card[data-flip-ready] .story-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+}
+
+.story-card[data-flip-ready] .story-back {
+    margin: 0;
+    transform: rotateY(180deg);
+}
+
+.story-card[data-flipped] .story-turn {
+    transform: rotateY(180deg);
+}
+
+.story-face[inert] {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-card[data-flip-ready] .story-turn {
+        transition: none;
+    }
+
+    .story-card[data-flip-ready] :is(.story-turn, .story-back) {
+        transform: none;
+    }
+
+    .story-card[data-flip-ready]:not([data-flipped]) .story-back,
+    .story-card[data-flipped] .story-front {
+        visibility: hidden;
+    }
+}

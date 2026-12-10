@@ -7,12 +7,15 @@ if (!isset($_SESSION["id_usuario"])) {
     exit;
 }
 
-if ($_SESSION["tipo"] !== "ADMINISTRADORA") {
+if (
+    !isset($_SESSION["tipo"]) ||
+    $_SESSION["tipo"] !== "ADMINISTRADORA"
+) {
     echo "Acesso permitido somente para administradoras.";
     exit;
 }
 
-$nome = $_SESSION["nome"];
+$nome = $_SESSION["nome"] ?? "Administradora";
 
 ?>
 
@@ -20,27 +23,32 @@ $nome = $_SESSION["nome"];
 <html lang="pt-BR">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
 
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Administração - ConectaTI</title>
+    <title>Administração - AdaSpace</title>
 
 </head>
 
-<body>
+<body data-module="admin" data-page="admin">
 
-    <h1>ConectaTI</h1>
+    <?php
+    require_once __DIR__ . "/../menu/menu.php";
+    ?>
 
-    <h2>Área Administrativa</h2>
+    <main class="app-content" id="adaspace-content" tabindex="-1">
+
+    <h1>Área administrativa</h1>
 
     <p>
         Olá, <?php echo htmlspecialchars($nome); ?>!
     </p>
 
     <p>
-        Bem-vinda à área de administração do ConectaTI.
+        Bem-vinda ao painel de administração da AdaSpace.
     </p>
 
     <hr>
@@ -48,32 +56,82 @@ $nome = $_SESSION["nome"];
     <h3>Gerenciamento</h3>
 
     <p>
+        <a href="dashboard.php">
+            📊 Dashboard Administrativo
+        </a>
+    </p>
+
+    <p>
         <a href="usuarios.php">
-            👥 Usuários
+            👥 Gerenciar Usuários
+        </a>
+    </p>
+
+    <p>
+        <a href="solicitacoes_profissionais.php">
+            Solicitações Profissionais
+        </a>
+    </p>
+
+    <p>
+        <a href="solicitacoes_mentoria.php">
+            Solicitações de Mentoria
         </a>
     </p>
 
     <p>
         <a href="conteudos.php">
-            📚 Conteúdos
+            📚 Gerenciar Conteúdos
         </a>
     </p>
 
     <p>
         <a href="cursos.php">
-            🎓 Cursos
+            🎓 Gerenciar Cursos
         </a>
     </p>
 
     <p>
         <a href="eventos.php">
-            📅 Eventos
+            📅 Gerenciar Eventos
         </a>
     </p>
 
     <p>
         <a href="oportunidades.php">
-            💼 Oportunidades
+            💼 Gerenciar Oportunidades
+        </a>
+    </p>
+
+    <hr>
+
+    <h3>🛡️ Moderação</h3>
+
+    <p>
+        Acesse a área de moderação para gerenciar
+        contas que possam estar violando as diretrizes
+        da plataforma.
+    </p>
+
+    <p>
+        <a href="moderacao.php">
+            🛡️ Gerenciar Moderação
+        </a>
+    </p>
+
+    <hr>
+
+    <h3>Dashboard</h3>
+
+    <p>
+        O dashboard reúne o gerenciamento geral do sistema,
+        incluindo usuários, empresas, conteúdos, cursos,
+        eventos e oportunidades.
+    </p>
+
+    <p>
+        <a href="dashboard.php">
+            ➜ Acessar gerenciamento geral
         </a>
     </p>
 
@@ -85,6 +143,7 @@ $nome = $_SESSION["nome"];
         </a>
     </p>
 
+    </main>
 </body>
 
 </html>

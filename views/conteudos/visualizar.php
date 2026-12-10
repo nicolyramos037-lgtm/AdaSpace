@@ -49,6 +49,7 @@ $conteudo = $resultado->fetch_assoc();
 <html lang="pt-BR">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
 
     <meta charset="UTF-8">
 
@@ -58,20 +59,20 @@ $conteudo = $resultado->fetch_assoc();
     >
 
     <title>
-        <?php echo htmlspecialchars($conteudo["titulo"]); ?> - ConectaTI
+        <?php echo htmlspecialchars($conteudo["titulo"]); ?> - AdaSpace
     </title>
 
 </head>
 
-<body>
+<body data-module="conteudos" data-page="visualizar">
 
     <?php require_once __DIR__ . "/../menu/menu.php"; ?>
 
-    <h1>ConectaTI</h1>
+    <main class="app-content" id="adaspace-content" tabindex="-1">
 
-    <h2>
+    <h1>
         <?php echo htmlspecialchars($conteudo["titulo"]); ?>
-    </h2>
+    </h1>
 
     <p>
         <strong>Tipo:</strong>
@@ -141,6 +142,7 @@ $conteudo = $resultado->fetch_assoc();
 
     </p>
 
+    </main>
 </body>
 
 </html>

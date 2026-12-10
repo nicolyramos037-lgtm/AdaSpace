@@ -26,6 +26,7 @@ $conteudos = $controller->listarConteudos();
 <html lang="pt-BR">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
 
     <meta charset="UTF-8">
 
@@ -35,11 +36,13 @@ $conteudos = $controller->listarConteudos();
 
 </head>
 
-<body>
+<body data-module="admin" data-page="conteudos">
 
-    <h1>ConectaTI</h1>
+    <?php require_once __DIR__ . "/../menu/menu.php"; ?>
 
-    <h2>Gerenciamento de Conteúdos</h2>
+    <main class="app-content" id="adaspace-content" tabindex="-1">
+
+    <h1>Gerenciamento de conteúdos</h1>
 
     <p>
         Olá, <?php echo htmlspecialchars($nome); ?>!
@@ -125,6 +128,7 @@ $conteudos = $controller->listarConteudos();
         </a>
     </p>
 
+    </main>
 </body>
 
 </html>

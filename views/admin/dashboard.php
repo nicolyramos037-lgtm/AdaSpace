@@ -1,13 +1,14 @@
 <?php
 
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
 if (
-    !isset($_SESSION["id_usuario"]) ||
     !isset($_SESSION["tipo"]) ||
     $_SESSION["tipo"] !== "ADMINISTRADORA"
 ) {
-    header("Location: /ProjetoConectaTI/ConectaTI/views/login/login.php");
+    header("Location: ../login/login.php");
     exit;
 }
 
@@ -17,100 +18,109 @@ $adminController = new AdminController();
 
 
 // ==============================
-// ALTERAÇÃO DE STATUS
+// ALTERAÇÕES DE STATUS
 // ==============================
+
+require_once __DIR__ . "/../../config/csrf.php";
+$csrfTokenAdmin = validarFormularioCsrf("admin");
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $id_usuario = intval($_POST["id_usuario"] ?? 0);
-    $id_empresa = intval($_POST["id_empresa"] ?? 0);
-    $id_conteudo = intval($_POST["id_conteudo"] ?? 0);
-
-    $status = $_POST["status"] ?? "";
-
-
-    // Usuário
-    if ($id_usuario > 0) {
+    if (isset($_POST["id_usuario"], $_POST["status_usuario"])) {
 
         $adminController->alterarStatusUsuario(
-            $id_usuario,
-            $status
+            $_POST["id_usuario"],
+            $_POST["status_usuario"]
         );
     }
 
-
-    // Empresa
-    if ($id_empresa > 0) {
+    if (isset($_POST["id_empresa"], $_POST["status_empresa"])) {
 
         $adminController->alterarStatusEmpresa(
-            $id_empresa,
-            $status
+            $_POST["id_empresa"],
+            $_POST["status_empresa"]
         );
     }
 
-
-    // Conteúdo
-    if ($id_conteudo > 0) {
+    if (isset($_POST["id_conteudo"], $_POST["status_conteudo"])) {
 
         $adminController->alterarStatusConteudo(
-            $id_conteudo,
-            $status
+            $_POST["id_conteudo"],
+            $_POST["status_conteudo"]
         );
     }
 
+    if (isset($_POST["id_curso"], $_POST["status_curso"])) {
 
-    header(
-        "Location: /ProjetoConectaTI/ConectaTI/views/admin/dashboard.php"
-    );
+        $adminController->alterarStatusCurso(
+            $_POST["id_curso"],
+            $_POST["status_curso"]
+        );
+    }
 
+    if (isset($_POST["id_evento"], $_POST["status_evento"])) {
+
+        $adminController->alterarStatusEvento(
+            $_POST["id_evento"],
+            $_POST["status_evento"]
+        );
+    }
+
+    if (isset($_POST["id_oportunidade"], $_POST["status_oportunidade"])) {
+
+        $adminController->alterarStatusOportunidade(
+            $_POST["id_oportunidade"],
+            $_POST["status_oportunidade"]
+        );
+    }
+
+    header("Location: dashboard.php");
     exit;
 }
 
 
 // ==============================
-// DADOS DO PAINEL
+// LISTAGENS
 // ==============================
 
 $usuarios = $adminController->listarUsuarios();
-
 $empresas = $adminController->listarEmpresas();
-
 $conteudos = $adminController->listarConteudos();
+$cursos = $adminController->listarCursos();
+$eventos = $adminController->listarEventos();
+$oportunidades = $adminController->listarOportunidades();
 
 ?>
 
 <!DOCTYPE html>
 
-<html lang="pt-BR">
+<html lang="pt-br">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
 
     <meta charset="UTF-8">
 
-    <title>Painel Administrativo - ConectaTI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo - AdaSpace</title>
 
 </head>
 
-<body>
-
+<body data-module="admin" data-page="dashboard">
 
 <?php
-
 require_once __DIR__ . "/../menu/menu.php";
-
 ?>
 
+<main class="page-container admin-dashboard" id="adaspace-content" tabindex="-1">
 
 <h1>Painel Administrativo</h1>
 
 <p>
     Bem-vinda,
-    <strong>
-        <?= htmlspecialchars($_SESSION["nome"] ?? "Administradora"); ?>
-    </strong>!
+    <?php echo htmlspecialchars($_SESSION["nome"] ?? "Administradora"); ?>.
 </p>
-
-<hr>
 
 
 <!-- ============================== -->
@@ -119,23 +129,39 @@ require_once __DIR__ . "/../menu/menu.php";
 
 <h2>Resumo</h2>
 
+<div class="admin-summary-grid">
+
 <p>
-    <strong>Usuários cadastrados:</strong>
-    <?= count($usuarios); ?>
+    Usuários:
+    <?php echo count($usuarios); ?>
 </p>
 
 <p>
-    <strong>Empresas cadastradas:</strong>
-    <?= count($empresas); ?>
+    Empresas:
+    <?php echo count($empresas); ?>
 </p>
 
 <p>
-    <strong>Conteúdos cadastrados:</strong>
-    <?= count($conteudos); ?>
+    Conteúdos:
+    <?php echo count($conteudos); ?>
 </p>
 
-<hr>
+<p>
+    Cursos:
+    <?php echo count($cursos); ?>
+</p>
 
+<p>
+    Eventos:
+    <?php echo count($eventos); ?>
+</p>
+
+<p>
+    Oportunidades:
+    <?php echo count($oportunidades); ?>
+</p>
+
+</div>
 
 <!-- ============================== -->
 <!-- USUÁRIOS -->
@@ -143,196 +169,73 @@ require_once __DIR__ . "/../menu/menu.php";
 
 <h2>Usuários</h2>
 
-<table border="1" cellpadding="8">
+<table>
 
     <tr>
 
         <th>ID</th>
         <th>Nome</th>
-        <th>E-mail</th>
+        <th>Email</th>
         <th>Tipo</th>
         <th>Status</th>
         <th>Ação</th>
 
     </tr>
 
-
     <?php foreach ($usuarios as $usuario): ?>
 
         <tr>
 
             <td>
-                <?= htmlspecialchars($usuario["id_usuario"]); ?>
+                <?php echo $usuario["id_usuario"]; ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($usuario["nome"]); ?>
+                <?php echo htmlspecialchars($usuario["nome"]); ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($usuario["email"]); ?>
+                <?php echo htmlspecialchars($usuario["email"]); ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($usuario["tipo"]); ?>
+                <?php echo htmlspecialchars($usuario["tipo"]); ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($usuario["status"]); ?>
-            </td>
-
-            <td>
-
-                <?php if (
-                    $usuario["id_usuario"]
-                    == $_SESSION["id_usuario"]
-                ): ?>
-
-                    Conta atual
-
-                <?php else: ?>
-
-                    <form method="POST">
-
-                        <input
-                            type="hidden"
-                            name="id_usuario"
-                            value="<?= $usuario["id_usuario"]; ?>"
-                        >
-
-                        <?php if ($usuario["status"] === "ATIVO"): ?>
-
-                            <input
-                                type="hidden"
-                                name="status"
-                                value="INATIVO"
-                            >
-
-                            <button
-                                type="submit"
-                                onclick="return confirm('Deseja inativar este usuário?');"
-                            >
-                                Inativar
-                            </button>
-
-                        <?php else: ?>
-
-                            <input
-                                type="hidden"
-                                name="status"
-                                value="ATIVO"
-                            >
-
-                            <button
-                                type="submit"
-                                onclick="return confirm('Deseja ativar este usuário?');"
-                            >
-                                Ativar
-                            </button>
-
-                        <?php endif; ?>
-
-                    </form>
-
-                <?php endif; ?>
-
-            </td>
-
-        </tr>
-
-    <?php endforeach; ?>
-
-</table>
-
-
-<hr>
-
-
-<!-- ============================== -->
-<!-- EMPRESAS -->
-<!-- ============================== -->
-
-<h2>Empresas</h2>
-
-<table border="1" cellpadding="8">
-
-    <tr>
-
-        <th>ID</th>
-        <th>Nome</th>
-        <th>CNPJ</th>
-        <th>E-mail</th>
-        <th>Status</th>
-        <th>Ação</th>
-
-    </tr>
-
-
-    <?php foreach ($empresas as $empresa): ?>
-
-        <tr>
-
-            <td>
-                <?= htmlspecialchars($empresa["id_empresa"]); ?>
-            </td>
-
-            <td>
-                <?= htmlspecialchars($empresa["nome_fantasia"]); ?>
-            </td>
-
-            <td>
-                <?= htmlspecialchars($empresa["cnpj"] ?? ""); ?>
-            </td>
-
-            <td>
-                <?= htmlspecialchars($empresa["email_contato"] ?? ""); ?>
-            </td>
-
-            <td>
-                <?= htmlspecialchars($empresa["status"]); ?>
+                <?php echo htmlspecialchars($usuario["status"]); ?>
             </td>
 
             <td>
 
                 <form method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= $csrfTokenAdmin ?>">
 
                     <input
                         type="hidden"
-                        name="id_empresa"
-                        value="<?= $empresa["id_empresa"]; ?>"
+                        name="id_usuario"
+                        value="<?php echo $usuario["id_usuario"]; ?>"
                     >
 
-                    <?php if ($empresa["status"] === "ATIVA"): ?>
+                    <input
+                        type="hidden"
+                        name="status_usuario"
+                        value="<?php
+                            echo $usuario["status"] === "ATIVO"
+                                ? "INATIVO"
+                                : "ATIVO";
+                        ?>"
+                    >
 
-                        <input
-                            type="hidden"
-                            name="status"
-                            value="INATIVA"
-                        >
+                    <button type="submit">
 
-                        <button
-                            type="submit"
-                            onclick="return confirm('Deseja inativar esta empresa?');"
-                        >
-                            Inativar
-                        </button>
+                        <?php
+                        echo $usuario["status"] === "ATIVO"
+                            ? "Inativar"
+                            : "Ativar";
+                        ?>
 
-                    <?php else: ?>
-
-                        <input
-                            type="hidden"
-                            name="status"
-                            value="ATIVA"
-                        >
-
-                        <button
-                            type="submit"
-                            onclick="return confirm('Deseja ativar esta empresa?');"
-                        >
-                            Ativar
-                        </button>
-
-                    <?php endif; ?>
+                    </button>
 
                 </form>
 
@@ -345,135 +248,76 @@ require_once __DIR__ . "/../menu/menu.php";
 </table>
 
 
-<hr>
-
-
 <!-- ============================== -->
-<!-- CONTEÚDOS -->
+<!-- EMPRESAS -->
 <!-- ============================== -->
 
-<h2>Conteúdos</h2>
+<h2>Empresas</h2>
 
-<table border="1" cellpadding="8">
+<table>
 
     <tr>
 
         <th>ID</th>
-        <th>Título</th>
-        <th>Tipo</th>
+        <th>Nome</th>
+        <th>CNPJ</th>
         <th>Status</th>
-        <th>Data de publicação</th>
         <th>Ação</th>
 
     </tr>
 
-
-    <?php foreach ($conteudos as $conteudo): ?>
+    <?php foreach ($empresas as $empresa): ?>
 
         <tr>
 
             <td>
-                <?= htmlspecialchars($conteudo["id_conteudo"]); ?>
+                <?php echo $empresa["id_empresa"]; ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($conteudo["titulo"]); ?>
+                <?php echo htmlspecialchars($empresa["nome_fantasia"]); ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($conteudo["tipo"]); ?>
+                <?php echo htmlspecialchars($empresa["cnpj"]); ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($conteudo["status"]); ?>
-            </td>
-
-            <td>
-                <?= htmlspecialchars(
-                    $conteudo["data_publicacao"] ?? ""
-                ); ?>
+                <?php echo htmlspecialchars($empresa["status"]); ?>
             </td>
 
             <td>
 
-                <?php if ($conteudo["status"] === "PUBLICADO"): ?>
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= $csrfTokenAdmin ?>">
 
-                    <form method="POST">
+                    <input
+                        type="hidden"
+                        name="id_empresa"
+                        value="<?php echo $empresa["id_empresa"]; ?>"
+                    >
 
-                        <input
-                            type="hidden"
-                            name="id_conteudo"
-                            value="<?= $conteudo["id_conteudo"]; ?>"
-                        >
+                    <input
+                        type="hidden"
+                        name="status_empresa"
+                        value="<?php
+                            echo $empresa["status"] === "ATIVA"
+                                ? "INATIVA"
+                                : "ATIVA";
+                        ?>"
+                    >
 
-                        <input
-                            type="hidden"
-                            name="status"
-                            value="INATIVO"
-                        >
+                    <button type="submit">
 
-                        <button
-                            type="submit"
-                            onclick="return confirm('Deseja inativar este conteúdo?');"
-                        >
-                            Inativar
-                        </button>
+                        <?php
+                        echo $empresa["status"] === "ATIVA"
+                            ? "Inativar"
+                            : "Ativar";
+                        ?>
 
-                    </form>
+                    </button>
 
-
-                <?php elseif ($conteudo["status"] === "INATIVO"): ?>
-
-                    <form method="POST">
-
-                        <input
-                            type="hidden"
-                            name="id_conteudo"
-                            value="<?= $conteudo["id_conteudo"]; ?>"
-                        >
-
-                        <input
-                            type="hidden"
-                            name="status"
-                            value="PUBLICADO"
-                        >
-
-                        <button
-                            type="submit"
-                            onclick="return confirm('Deseja publicar este conteúdo novamente?');"
-                        >
-                            Publicar
-                        </button>
-
-                    </form>
-
-
-                <?php else: ?>
-
-                    <form method="POST">
-
-                        <input
-                            type="hidden"
-                            name="id_conteudo"
-                            value="<?= $conteudo["id_conteudo"]; ?>"
-                        >
-
-                        <input
-                            type="hidden"
-                            name="status"
-                            value="PUBLICADO"
-                        >
-
-                        <button
-                            type="submit"
-                            onclick="return confirm('Deseja publicar este conteúdo?');"
-                        >
-                            Publicar
-                        </button>
-
-                    </form>
-
-                <?php endif; ?>
+                </form>
 
             </td>
 
@@ -483,6 +327,347 @@ require_once __DIR__ . "/../menu/menu.php";
 
 </table>
 
+
+<!-- ============================== -->
+<!-- CONTEÚDOS -->
+<!-- ============================== -->
+
+<h2>Conteúdos</h2>
+
+<table>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Título</th>
+        <th>Status</th>
+        <th>Ação</th>
+
+    </tr>
+
+    <?php foreach ($conteudos as $conteudo): ?>
+
+        <tr>
+
+            <td>
+                <?php echo $conteudo["id_conteudo"]; ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($conteudo["titulo"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($conteudo["status"]); ?>
+            </td>
+
+            <td>
+
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= $csrfTokenAdmin ?>">
+
+                    <input
+                        type="hidden"
+                        name="id_conteudo"
+                        value="<?php echo $conteudo["id_conteudo"]; ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="status_conteudo"
+                        value="<?php
+                            echo $conteudo["status"] === "PUBLICADO"
+                                ? "INATIVO"
+                                : "PUBLICADO";
+                        ?>"
+                    >
+
+                    <button type="submit">
+
+                        <?php
+                        echo $conteudo["status"] === "PUBLICADO"
+                            ? "Inativar"
+                            : "Publicar";
+                        ?>
+
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+    <?php endforeach; ?>
+
+</table>
+
+
+<!-- ============================== -->
+<!-- CURSOS -->
+<!-- ============================== -->
+
+<h2>Cursos <a href="cursos.php">Abrir módulo</a></h2>
+
+<table>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Título</th>
+        <th>Instituição</th>
+        <th>Status</th>
+        <th>Ação</th>
+
+    </tr>
+
+    <?php foreach ($cursos as $curso): ?>
+
+        <tr>
+
+            <td>
+                <?php echo $curso["id_curso"]; ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($curso["titulo"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($curso["instituicao"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($curso["status"]); ?>
+            </td>
+
+            <td>
+
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= $csrfTokenAdmin ?>">
+
+                    <input
+                        type="hidden"
+                        name="id_curso"
+                        value="<?php echo $curso["id_curso"]; ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="status_curso"
+                        value="<?php
+                            echo $curso["status"] === "ATIVO"
+                                ? "INATIVO"
+                                : "ATIVO";
+                        ?>"
+                    >
+
+                    <button type="submit">
+
+                        <?php
+                        echo $curso["status"] === "ATIVO"
+                            ? "Inativar"
+                            : "Ativar";
+                        ?>
+
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+    <?php endforeach; ?>
+
+</table>
+
+
+<!-- ============================== -->
+<!-- EVENTOS -->
+<!-- ============================== -->
+
+<h2>Eventos <a href="eventos.php">Abrir módulo</a></h2>
+
+<table>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Título</th>
+        <th>Organizador</th>
+        <th>Modalidade</th>
+        <th>Data de início</th>
+        <th>Status</th>
+        <th>Ação</th>
+
+    </tr>
+
+    <?php foreach ($eventos as $evento): ?>
+
+        <tr>
+
+            <td>
+                <?php echo $evento["id_evento"]; ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($evento["titulo"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($evento["organizador"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($evento["modalidade"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($evento["data_inicio"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($evento["status"]); ?>
+            </td>
+
+            <td>
+
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= $csrfTokenAdmin ?>">
+
+                    <input
+                        type="hidden"
+                        name="id_evento"
+                        value="<?php echo $evento["id_evento"]; ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="status_evento"
+                        value="<?php
+                            echo $evento["status"] === "ATIVO"
+                                ? "INATIVO"
+                                : "ATIVO";
+                        ?>"
+                    >
+
+                    <button type="submit">
+
+                        <?php
+                        echo $evento["status"] === "ATIVO"
+                            ? "Inativar"
+                            : "Ativar";
+                        ?>
+
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+    <?php endforeach; ?>
+
+</table>
+
+
+<!-- ============================== -->
+<!-- OPORTUNIDADES -->
+<!-- ============================== -->
+
+<h2>Oportunidades <a href="oportunidades.php">Abrir módulo</a></h2>
+
+<table>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Título</th>
+        <th>Empresa</th>
+        <th>Tipo</th>
+        <th>Modalidade</th>
+        <th>Data limite</th>
+        <th>Status</th>
+        <th>Ação</th>
+
+    </tr>
+
+    <?php foreach ($oportunidades as $oportunidade): ?>
+
+        <tr>
+
+            <td>
+                <?php echo $oportunidade["id_oportunidade"]; ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($oportunidade["titulo"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($oportunidade["empresa"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($oportunidade["tipo"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($oportunidade["modalidade"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($oportunidade["data_limite"]); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($oportunidade["status"]); ?>
+            </td>
+
+            <td>
+
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= $csrfTokenAdmin ?>">
+
+                    <input
+                        type="hidden"
+                        name="id_oportunidade"
+                        value="<?php echo $oportunidade["id_oportunidade"]; ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="status_oportunidade"
+                        value="<?php
+                            echo $oportunidade["status"] === "ATIVA"
+                                ? "INATIVA"
+                                : "ATIVA";
+                        ?>"
+                    >
+
+                    <button type="submit">
+
+                        <?php
+                        echo $oportunidade["status"] === "ATIVA"
+                            ? "Inativar"
+                            : "Ativar";
+                        ?>
+
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+    <?php endforeach; ?>
+
+</table>
+
+</main>
 
 </body>
 

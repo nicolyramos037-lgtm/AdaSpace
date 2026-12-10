@@ -47,6 +47,9 @@ if ($resultadoAreas) {
 $mensagem = "";
 $erro = "";
 
+require_once __DIR__ . "/../../config/csrf.php";
+$csrfTokenFormulario = validarFormularioCsrf("oportunidades");
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $titulo = trim($_POST["titulo"] ?? "");
@@ -116,6 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="pt-BR">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
 
     <meta charset="UTF-8">
 
@@ -124,17 +128,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Cadastrar oportunidade - ConectaTI</title>
+    <title>Cadastrar oportunidade - AdaSpace</title>
 
 </head>
 
-<body>
+<body data-module="oportunidades" data-page="cadastrar">
 
     <?php require_once __DIR__ . "/../menu/menu.php"; ?>
 
-    <h1>ConectaTI</h1>
+    <main class="app-content" id="adaspace-content" tabindex="-1">
 
-    <h2>Cadastrar oportunidade</h2>
+    <h1>Publicar oportunidade</h1>
 
     <p>
         Empresa:
@@ -160,6 +164,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 
     <form method="POST">
+        <input type="hidden" name="csrf_token" value="<?= $csrfTokenFormulario ?>">
 
         <p>
 
@@ -405,6 +410,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     </p>
 
+    </main>
 </body>
 
 </html>

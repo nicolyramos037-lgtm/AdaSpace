@@ -1,20 +1,26 @@
 <?php
 
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
 if (!isset($_SESSION["id_usuario"])) {
     header("Location: ../login/login.php");
     exit;
 }
 
-if ($_SESSION["tipo"] !== "ADMINISTRADORA") {
+if (
+    !isset($_SESSION["tipo"]) ||
+    $_SESSION["tipo"] !== "ADMINISTRADORA"
+) {
+    http_response_code(403);
     echo "Acesso permitido somente para administradoras.";
     exit;
 }
 
 require_once __DIR__ . "/../../controllers/UsuarioController.php";
 
-$nome = $_SESSION["nome"];
+$nome = $_SESSION["nome"] ?? "Administradora";
 
 $controller = new UsuarioController();
 
@@ -26,6 +32,7 @@ $usuarios = $controller->listarUsuarios();
 <html lang="pt-BR">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
 
     <meta charset="UTF-8">
 
@@ -35,11 +42,12 @@ $usuarios = $controller->listarUsuarios();
 
 </head>
 
-<body>
+<body data-module="admin" data-page="usuarios">
 
-    <h1>ConectaTI</h1>
+    <?php require_once __DIR__ . "/../menu/menu.php"; ?>
 
-    <h2>Gerenciamento de Usuários</h2>
+    <main class="page-container" id="adaspace-content" tabindex="-1">
+    <h1>Gerenciamento de usuários</h1>
 
     <p>
         Olá, <?php echo htmlspecialchars($nome); ?>!
@@ -51,8 +59,10 @@ $usuarios = $controller->listarUsuarios();
 
     <?php if (count($usuarios) > 0): ?>
 
-        <table border="1" cellpadding="8">
+        <div class="table-container">
+        <table>
 
+            <thead>
             <tr>
 
                 <th>ID</th>
@@ -68,7 +78,9 @@ $usuarios = $controller->listarUsuarios();
                 <th>Data de cadastro</th>
 
             </tr>
+            </thead>
 
+            <tbody>
             <?php foreach ($usuarios as $usuario): ?>
 
                 <tr>
@@ -100,8 +112,10 @@ $usuarios = $controller->listarUsuarios();
                 </tr>
 
             <?php endforeach; ?>
+            </tbody>
 
         </table>
+        </div>
 
     <?php else: ?>
 
@@ -119,6 +133,7 @@ $usuarios = $controller->listarUsuarios();
         </a>
     </p>
 
+    </main>
 </body>
 
 </html>

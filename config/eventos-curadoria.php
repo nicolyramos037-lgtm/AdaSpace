@@ -1,0 +1,66 @@
+<?php
+
+return [
+    [
+        "id_evento" => -1, "titulo" => "Café em Código Experience para Mulheres", "categoria" => "Dados e IA",
+        "data_inicio" => "2027-03-06", "horario" => "09h às 16h (Brasília)", "modalidade" => "Presencial",
+        "local_evento" => "FIAP Paulista, Av. Paulista, 1106, São Paulo (SP)", "organizador" => "Café em Código",
+        "descricao" => "Imersão prática para mulheres desenvolverem soluções com agentes de IA usando Devin, com desafios em grupo e troca de experiências. A organização pede que cada participante leve seu notebook.",
+        "entrada" => "Consulte a inscrição na fonte oficial", "link" => "https://luma.com/sfqk8uoh", "imagem_capa" => "referencia-1.webp",
+    ],
+    [
+        "id_evento" => -2, "titulo" => "Women in Tech Global Summit 2027", "categoria" => "Carreira e comunidade",
+        "data_inicio" => "2027-04-20", "data_fim" => "2027-04-22", "horario" => "Varia conforme a programação e o ingresso",
+        "modalidade" => "Presencial", "local_evento" => "Rio de Janeiro (RJ)", "organizador" => "Women in Tech Global",
+        "descricao" => "Cúpula internacional com palestras, mesas, oficinas e networking sobre liderança feminina em tecnologia e inovação inclusiva.",
+        "entrada" => "Pago", "link" => "https://womenintech-summit.com/events/", "imagem_capa" => "referencia-5.webp",
+    ],
+    [
+        "id_evento" => -3, "titulo" => "III Congresso Internacional Mulheres em STEAM", "categoria" => "Carreira e comunidade",
+        "data_inicio" => "2026-11-16", "data_fim" => "2026-11-17", "horario" => "16/11: 08h–20h. 17/11: 08h–18h30",
+        "modalidade" => "Presencial", "local_evento" => "Parque de Inovação Tecnológica, São José dos Campos (SP)", "organizador" => "ITA e PIT São José dos Campos",
+        "descricao" => "Congresso com palestras, oficinas, pôsteres e debates sobre participação feminina e políticas de ciência, tecnologia e inovação.",
+        "entrada" => "Consulte a organização", "link" => "https://www.congressomulheresemsteam.com.br/programacao", "imagem_capa" => "feedback-workshop.webp",
+    ],
+    [
+        "id_evento" => -4, "titulo" => "Festival Mulheres de Produto 2026", "categoria" => "Design e acessibilidade",
+        "data_inicio" => "2026-11-07", "horario" => "09h às 18h (programação anunciada)",
+        "modalidade" => "Presencial", "local_evento" => "FAPCOM, Vila Mariana, São Paulo (SP)", "organizador" => "Mulheres de Produto",
+        "descricao" => "Encontro para mulheres que trabalham com produto e tecnologia, com trilhas de gestão de produto, liderança e conexão, além de conteúdo sobre design e discovery.",
+        "entrada" => "Pago", "link" => "https://www.mulheresdeproduto.com/festival-mulheres-de-produto-2026", "imagem_capa" => "referencia-4.webp",
+    ],
+    [
+        "id_evento" => -5, "titulo" => "Hackathon Numen + Kiro 2026", "categoria" => "Dados e IA",
+        "data_inicio" => "2026-11-04", "data_fim" => "2026-11-05", "horario" => "04/11: 09h–12h. 05/11: 09h–18h",
+        "modalidade" => "Híbrido", "local_evento" => "YouTube e sede da Numen, Itaim Bibi, São Paulo (SP)", "organizador" => "Numen · Women in Cloud",
+        "descricao" => "Dois dias para aprender a desenvolver com IA usando Kiro. O encontro incluiu prática guiada online, um desafio presencial em equipes e uma demonstração dos projetos. O edital reúne os links das gravações.",
+        "entrada" => "Gratuito", "link" => "https://labiasocial.org/docs/edital-hackathon-numen-kiro-2026.pdf", "imagem_capa" => "hackathon-ia.webp",
+    ],
+    [
+        "id_evento" => -6, "titulo" => "Elas em Código: primeiros passos com Arduino", "categoria" => "Programação",
+        "data_inicio" => "2026-10-05", "horario" => "14h às 16h30", "modalidade" => "Presencial",
+        "local_evento" => "Senac Lapa Tito, Vila Romana, São Paulo (SP)", "organizador" => "Senac São Paulo",
+        "descricao" => "Oficina voltada ao público feminino sobre eletrônica e programação. As participantes aprenderam a montar circuitos e programar LEDs para simular um semáforo.",
+        "entrada" => "Gratuito, com certificado", "link" => "https://eventos.sp.senac.br/evento/elas-titam-2026-mulheres-na-tecnologia/", "imagem_capa" => "referencia-3.webp",
+    ],
+    [
+        "id_evento" => -7, "titulo" => "WiDS São Paulo @ IBM", "categoria" => "Dados e IA",
+        "data_inicio" => "2024-08-27", "horario" => "09h às 18h30", "modalidade" => "Presencial",
+        "local_evento" => "Inteli, São Paulo (SP)", "organizador" => "Embaixadoras e embaixadores locais da WiDS",
+        "descricao" => "Edição de Women in Data Science com atividades práticas de IA generativa e debates sobre a participação de mulheres na ciência de dados.",
+        "entrada" => "Consulte o registro do evento", "link" => "https://www.sympla.com.br/evento/women-in-data-science-wids/2524538", "imagem_capa" => "referencia-6.webp",
+        "foto_oficial" => "https://www.widsworldwide.org/wp-content/uploads/2024/10/IMG_3901-1-scaled.jpg",
+        "fonte_foto" => "https://www.widsworldwide.org/get-inspired/blog/wids-ambassador-event-highlights-september-october/",
+        "credito_foto" => "WiDS Worldwide",
+    ],
+    [
+        "id_evento" => -8, "titulo" => "Rails Girls São Paulo: edição imersão", "categoria" => "Desenvolvimento web",
+        "data_inicio" => "2024-11-09", "horario" => "Credenciamento às 09h; oficina até 19h", "modalidade" => "Presencial",
+        "local_evento" => "IUGU, Cidade Monções, São Paulo (SP)", "organizador" => "Rails Girls São Paulo",
+        "descricao" => "Oficina para mulheres praticarem desenvolvimento web em equipes com mentoria, usando Ruby on Rails e noções de Git.",
+        "entrada" => "Gratuito", "link" => "https://railsgirls.com.br/saopaulo2024-2-edicao", "imagem_capa" => "referencia-2.webp",
+        "foto_oficial" => "https://railsgirls.com.br/assets/img/edicoes/2024-11.jpg",
+        "fonte_foto" => "https://railsgirls.com.br/",
+        "credito_foto" => "Rails Girls São Paulo",
+    ],
+];

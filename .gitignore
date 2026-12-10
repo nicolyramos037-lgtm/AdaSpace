@@ -1,10 +1,11 @@
-# Banco/conexão
-config/
+
+# Banco e configurações locais
+/config/conexao.php
+.env
+.env.*
 
 # MVC + DAO
-controllers/
-dao/
-models/
+# Manter controllers, dao e models versionados
 
 # Arquivos de teste
 teste.php
@@ -15,9 +16,20 @@ teste/
 *.log
 *.cache
 
-# Configurações locais
-.env
-
-# Sistema
+# Arquivos do sistema operacional
 Thumbs.db
 .DS_Store
+
+# Uploads enviados pelas usuárias
+public/uploads/*
+!public/uploads/
+public/uploads/**/*
+!public/uploads/**/
+!public/uploads/**/.htaccess
+
+# Arquivos temporários e cópias de referência
+*.zip
+views/inicio/adaspace-banner-verificacao-77ef3a.html
+
+# Dump SQL antigo ou ainda não validado
+database/adaspace-instalacao.sql

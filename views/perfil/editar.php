@@ -7,6 +7,11 @@ if (!isset($_SESSION["id_usuario"])) {
     exit;
 }
 
+if ($_SERVER["REQUEST_METHOD"] === "GET" || $_SERVER["REQUEST_METHOD"] === "HEAD") {
+    header("Location: perfil.php?editar=1", true, 302);
+    exit;
+}
+
 require_once __DIR__ . "/../../controllers/UsuarioController.php";
 
 $id_usuario = $_SESSION["id_usuario"];
@@ -16,6 +21,9 @@ $email = $_SESSION["email"];
 
 $mensagem = "";
 $erro = "";
+
+require_once __DIR__ . "/../../config/csrf.php";
+$csrfTokenFormulario = validarFormularioCsrf("perfil");
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -49,10 +57,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["nome"] = $novoNome;
             $_SESSION["email"] = $novoEmail;
 
-            $mensagem = "Dados atualizados com sucesso.";
-
-            $nome = $novoNome;
-            $email = $novoEmail;
+            $_SESSION["mensagem_perfil"] = "Dados atualizados com sucesso.";
+            header("Location: perfil.php", true, 303);
+            exit;
 
         } else {
 
@@ -68,6 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="pt-BR">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
 
     <meta charset="UTF-8">
 
@@ -76,17 +84,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Editar Perfil - ConectaTI</title>
+    <title>Editar Perfil - AdaSpace</title>
 
 </head>
 
-<body>
+<body data-module="perfil" data-page="editar">
 
     <?php require_once __DIR__ . "/../menu/menu.php"; ?>
 
-    <h1>ConectaTI</h1>
+    <main class="app-content" id="adaspace-content" tabindex="-1">
 
-    <h2>Editar Perfil</h2>
+    <h1>Editar perfil</h1>
 
     <?php if ($mensagem !== ""): ?>
 
@@ -109,6 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 
     <form method="POST">
+        <input type="hidden" name="csrf_token" value="<?= $csrfTokenFormulario ?>">
 
         <p>
 
@@ -160,6 +169,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     </p>
 
+    </main>
 </body>
 
 </html>

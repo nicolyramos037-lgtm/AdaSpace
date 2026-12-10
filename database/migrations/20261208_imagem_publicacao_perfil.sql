@@ -1,0 +1,1 @@
+ALTER TABLE perfil_destaque ADD COLUMN IF NOT EXISTS imagem_editorial VARCHAR(100) DEFAULT NULL;

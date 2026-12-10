@@ -1,0 +1,466 @@
+body.adaspace-questionario-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #fbf6ee;
+    color: #30211a;
+    font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+    overflow-wrap: normal;
+}
+
+.adaspace-questionnaire,
+.adaspace-questionnaire * {
+    box-sizing: border-box;
+}
+
+.adaspace-questionnaire {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    background: #fffcf7;
+}
+
+body.adaspace-questionario-page > .adaspace-questionnaire {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.adaspace-questionnaire__header {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px max(5%, calc((100% - 1140px) / 2));
+    border-bottom: 1px solid #f1e2d4;
+    background: #fff;
+}
+
+.adaspace-questionnaire__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #30211a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.adaspace-questionnaire__brand-logo {
+    display: block;
+    width: 40px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.adaspace-questionnaire__tagline {
+    margin: 0;
+    color: #a66b50;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.adaspace-questionnaire__layout {
+    display: grid;
+    width: min(100% - 48px, 1260px);
+    min-height: max(680px, calc(100vh - 104px));
+    grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.22fr);
+    margin: 16px auto;
+    overflow: hidden;
+    border: 1px solid #f1e2d4;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 55px rgb(59 28 75 / 10%);
+}
+
+.adaspace-questionnaire__welcome {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    padding: 28px;
+    background: #49352d;
+    color: #fff;
+}
+
+.adaspace-questionnaire__welcome::after {
+    position: absolute;
+    top: 40%;
+    right: 12%;
+    color: #c6a188;
+    content: "✦";
+    font-size: 100px;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.adaspace-questionnaire__eyebrow,
+.adaspace-questionnaire__form-meta,
+.adaspace-questionnaire__step-label {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.adaspace-questionnaire__eyebrow {
+    color: #ead7c5;
+}
+
+.adaspace-questionnaire__welcome-logo {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(88%, 330px);
+    height: 280px;
+    margin: 34px auto 0;
+    object-fit: contain;
+}
+
+.adaspace-questionnaire__welcome-copy {
+    position: absolute;
+    z-index: 1;
+    right: 22px;
+    bottom: 28px;
+    left: 22px;
+}
+
+.adaspace-questionnaire__welcome-copy p {
+    margin: 0 0 12px;
+    color: #ead7c5;
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.adaspace-questionnaire__welcome-copy h1 {
+    margin: 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 500;
+    line-height: 1.08;
+}
+
+.adaspace-questionnaire__welcome-copy em {
+    color: #c6a188;
+    font-style: italic;
+}
+
+.adaspace-questionnaire__form-inner h2 em {
+    color: #854731;
+    font-style: italic;
+}
+
+.adaspace-questionnaire__form-panel {
+    min-width: 0;
+    padding: 38px clamp(24px, 6%, 76px);
+    background: #fff;
+}
+
+.adaspace-questionnaire__form-inner {
+    width: 100%;
+    max-width: 690px;
+    margin: 0 auto;
+}
+
+.adaspace-questionnaire__form-meta {
+    color: #854731;
+}
+
+.adaspace-questionnaire__step-label {
+    margin-top: 28px;
+    color: #a66b50;
+}
+
+.adaspace-questionnaire__form-inner h2 {
+    margin: 12px 0;
+    color: #30211a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3vw, 38px);
+    font-weight: 500;
+    line-height: 1.08;
+}
+
+.adaspace-questionnaire__intro,
+.adaspace-questionnaire__field-help {
+    color: #985337;
+    font-size: 14px;
+}
+
+.adaspace-questionnaire__intro {
+    margin: 0 0 20px;
+}
+
+.adaspace-questionnaire__progress {
+    margin: 0 0 26px;
+    padding: 14px 16px;
+    border: 1px solid #f1e2d4;
+    border-radius: 12px;
+    background: #fffcf7;
+}
+
+.adaspace-questionnaire__progress-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: #985337;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.adaspace-questionnaire__progress-copy span:first-child {
+    color: #49352d;
+    font-weight: 700;
+}
+
+.adaspace-questionnaire__progress-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #f1e2d4;
+}
+
+.adaspace-questionnaire__progress-bar {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #934b35;
+    transition: width 220ms ease;
+}
+
+.adaspace-questionnaire__error {
+    margin: 0 0 22px;
+    padding: 12px 14px;
+    border: 1px solid #f0c6d4;
+    border-radius: 8px;
+    background: #fff4f7;
+    color: #a13e56;
+    font-size: 14px;
+}
+
+.adaspace-questionnaire__form {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.adaspace-questionnaire__fieldset {
+    min-width: 0;
+    margin: 24px 0;
+    padding: 0;
+    border: 0;
+}
+
+.adaspace-questionnaire__fieldset legend {
+    width: 100%;
+    margin-bottom: 12px;
+    color: #30211a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.adaspace-questionnaire__option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.adaspace-questionnaire__option-grid--objectives {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.adaspace-questionnaire__option {
+    display: flex;
+    min-height: 62px;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 13px 14px;
+    border: 1px solid #f1e2d4;
+    border-radius: 11px;
+    background: #fff;
+    color: #854731;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.adaspace-questionnaire__option:hover {
+    border-color: #c6a188;
+    background: #fffcf7;
+}
+
+.adaspace-questionnaire__option:focus-within {
+    outline: 3px solid #ad866f;
+    outline-offset: 2px;
+    border-color: #ad866f;
+}
+
+.adaspace-questionnaire__option:has(input:checked) {
+    border-color: #ad866f;
+    background: #fbf6ee;
+    box-shadow: inset 0 0 0 1px #ad866f;
+    color: #49352d;
+}
+
+.adaspace-questionnaire__option input[type="radio"],
+.adaspace-questionnaire__option input[type="checkbox"] {
+    width: 20px;
+    max-width: none;
+    height: 20px;
+    min-height: 20px;
+    flex: 0 0 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    accent-color: #854731;
+}
+
+.adaspace-questionnaire__footer button:focus-visible {
+    outline: 3px solid #ad866f;
+    outline-offset: 3px;
+}
+
+.adaspace-questionnaire__field-help {
+    margin: -4px 0 12px;
+}
+
+.adaspace-questionnaire__empty {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #f1e2d4;
+    border-radius: 8px;
+    color: #985337;
+    font-size: 14px;
+}
+
+.adaspace-questionnaire__note {
+    margin: 26px 0 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: #fbf6ee;
+    color: #a66b50;
+    font-size: 13px;
+}
+
+.adaspace-questionnaire__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    color: #985337;
+    font-size: 13px;
+}
+
+.adaspace-questionnaire__footer button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 7px;
+    background: #854731;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background-color 150ms ease;
+}
+
+.adaspace-questionnaire__footer button:hover {
+    background: #654536;
+}
+
+@media (max-width: 750px) {
+    .adaspace-questionnaire__header {
+        min-height: 64px;
+        padding-inline: 5%;
+    }
+
+    .adaspace-questionnaire__layout {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .adaspace-questionnaire__welcome {
+        min-height: 360px;
+    }
+
+    .adaspace-questionnaire__welcome-logo {
+        width: min(60%, 230px);
+        height: 180px;
+        margin-top: 12px;
+    }
+
+    .adaspace-questionnaire__welcome-copy {
+        bottom: 20px;
+    }
+
+    .adaspace-questionnaire__form-panel {
+        padding: 34px 7%;
+    }
+
+    .adaspace-questionnaire__option-grid--objectives {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .adaspace-questionnaire__step-label {
+        margin-top: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .adaspace-questionnaire__tagline {
+        font-size: 11px;
+        text-align: right;
+    }
+
+    .adaspace-questionnaire__option-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .adaspace-questionnaire__progress-copy {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .adaspace-questionnaire__footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .adaspace-questionnaire__footer button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adaspace-questionnaire *,
+    .adaspace-questionnaire *::before,
+    .adaspace-questionnaire *::after {
+        scroll-behavior: auto;
+        transition-duration: 0.01ms;
+    }
+}

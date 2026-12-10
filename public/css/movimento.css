@@ -1,0 +1,71 @@
+/* Same-origin navigation keeps the browser's history and form submission behavior. */
+@view-transition {
+    navigation: auto;
+}
+
+@keyframes adaspace-page-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes adaspace-page-reveal {
+    from { opacity: .85; }
+    to { opacity: 1; }
+}
+
+@keyframes adaspace-scroll-in {
+    from { opacity: .82; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+
+    ::view-transition-group(root) {
+        animation-duration: 180ms;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        mix-blend-mode: normal;
+    }
+
+    /* Keep the previous page visible beneath the incoming page. */
+    ::view-transition-old(root) {
+        animation: none;
+    }
+
+    ::view-transition-new(root) {
+        animation: adaspace-page-in 180ms ease-out both;
+    }
+
+    @supports not selector(::view-transition-new(root)) {
+        body { animation: adaspace-page-reveal 180ms ease-out; }
+    }
+
+    @supports (animation-timeline: view()) {
+        main :where(article, fieldset, .ed-surface, .ed-stat, .feature-card),
+        main > :where(section, form) {
+            animation: adaspace-scroll-in linear both;
+            animation-timeline: view();
+            animation-range: entry 5% entry 75%;
+        }
+
+        /* Keep focused inputs and their panels stable during keyboard navigation. */
+        main :where(form, fieldset, article, section):focus-within {
+            animation: none;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+
+    html { scroll-behavior: auto !important; }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

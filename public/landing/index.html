@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AdaSpace: um espaço de conexão, aprendizagem e oportunidades para mulheres na tecnologia.">
+  <meta name="theme-color" content="#fbf6ee">
+  <title>AdaSpace | A tecnologia também é o seu lugar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <main class="site-shell" id="inicio">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="AdaSpace, início">
+        <img src="../img/logo-aquarela.png" width="705" height="355" alt="">
+        <span>AdaSpace</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav" aria-label="Navegação principal">
+        <a href="#sobre">Sobre nós</a>
+        <a href="#encontra">O que você encontra</a>
+        <a href="#funciona">Como funciona</a>
+        <a class="login-link" href="../../views/login/login.php">Entrar</a>
+        <a class="button button-small" href="../../views/cadastro/cadastro.php">Fazer parte <span aria-hidden="true">→</span></a>
+      </nav>
+    </header>
+
+    <section class="hero" id="conteudo" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">✦ Seu espaço na tecnologia</p>
+        <h1 id="hero-title">A tecnologia<br>também é <em>o seu lugar.</em></h1>
+        <p class="hero-lede">Uma comunidade para mulheres que querem aprender, criar conexões e construir seus próximos passos na tecnologia.</p>
+        <div class="hero-actions">
+          <a class="button" href="../../views/cadastro/cadastro.php">Quero fazer parte <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#encontra">Conheça a plataforma <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <form class="signup-card" action="../../views/cadastro/cadastro.php" method="POST">
+        <p class="signup-kicker">✦ UM LUGAR PARA VOCÊ</p>
+        <h2>Tem espaço<br>pra <em>você</em> aqui.</h2>
+        <p>Comece sua jornada com a gente.</p>
+        <input type="hidden" name="landing_prefill" value="1">
+        <label for="signup-name">Seu nome</label>
+        <input id="signup-name" name="nome" type="text" autocomplete="name" placeholder="Seu nome…" required>
+        <label for="signup-email">Seu e-mail</label>
+        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        <button class="button button-submit" type="submit">Começar minha jornada <span aria-hidden="true">→</span></button>
+        <p class="signup-foot">Sem pressa. Seu próximo passo começa aqui.</p>
+      </form>
+
+      <p class="hero-stamp">Seu espaço, seu ritmo</p>
+      <a class="scroll-hint" href="#sobre">Role para explorar ↓</a>
+    </section>
+
+    <div class="ticker" aria-label="Conexão, aprendizagem, protagonismo e oportunidades">
+      <span>CONEXÃO</span><i aria-hidden="true">✦</i>
+      <span>APRENDIZADO</span><i aria-hidden="true">✦</i>
+      <span>PROTAGONISMO</span><i aria-hidden="true">✦</i>
+      <span>OPORTUNIDADE</span><i aria-hidden="true">✦</i>
+      <span class="ticker-repeat">CONEXÃO</span>
+    </div>
+
+    <section class="intro" id="sobre" aria-labelledby="intro-title">
+      <p class="eyebrow eyebrow-purple">✦ Um universo para chamar de seu</p>
+      <h2 id="intro-title">Seu próximo capítulo<br><em>começa aqui.</em></h2>
+      <p>Na AdaSpace, tecnologia também é espaço de pertencimento, descoberta e transformação.</p>
+    </section>
+
+    <section class="feature-section" id="encontra" aria-labelledby="features-title">
+      <div class="feature-heading">
+        <p class="eyebrow eyebrow-purple">✦ O que você encontra</p>
+        <h2 id="features-title">Feito para você<br><em>ir mais longe.</em></h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Aprendizado</h3>
+          <p>Trilhas e trocas que ampliam seus caminhos na tecnologia.</p>
+          <a href="#funciona">Descobrir mais <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="feature-card">
+          <h3>Protagonismo</h3>
+          <p>Um espaço para reconhecer sua voz, repertório e potência.</p>
+          <a href="#funciona">Descobrir mais <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="feature-card">
+          <h3>Oportunidades</h3>
+          <p>Conexões que aproximam você de novos futuros profissionais.</p>
+          <a href="#funciona">Descobrir mais <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" id="funciona" aria-labelledby="faq-title">
+      <p class="eyebrow eyebrow-purple">✦ Ainda ficou curiosa?</p>
+      <h2 id="faq-title">Vamos conversar.</h2>
+      <details>
+        <summary>O que é a AdaSpace?</summary>
+        <p>Um espaço de conexão e desenvolvimento para mulheres na Tecnologia da Informação.</p>
+      </details>
+      <details>
+        <summary>Como posso fazer parte?</summary>
+        <p>Crie sua conta e conte um pouco sobre você para começar sua jornada na comunidade.</p>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#inicio" aria-label="AdaSpace, voltar ao início">
+        <img src="../adaspace-logo.png" alt="">
+        <span>AdaSpace</span>
+      </a>
+      <p>Um espaço para todas nós na tecnologia.</p>
+      <small>© <span id="year">2026</span> AdaSpace. Feito para florescer.</small>
+    </footer>
+  </main>
+</body>
+</html>

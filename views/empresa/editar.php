@@ -39,6 +39,9 @@ $dados = [
     "site" => $empresa["site"] ?? ""
 ];
 
+require_once __DIR__ . "/../../config/csrf.php";
+$csrfTokenFormulario = validarFormularioCsrf("empresa");
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     foreach ($dados as $campo => $valor) {
         if (isset($_POST[$campo]) && is_string($_POST[$campo])) {
@@ -73,14 +76,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="pt-BR">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Empresa - ConectaTI</title>
+    <title>Editar Empresa - AdaSpace</title>
 </head>
 
-<body>
+<body data-module="empresa" data-page="editar">
 
 <?php require_once __DIR__ . "/../menu/menu.php"; ?>
+
+    <main class="app-content" id="adaspace-content" tabindex="-1">
 
 <h1>Editar Empresa</h1>
 
@@ -91,6 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <?php endif; ?>
 
 <form method="POST">
+    <input type="hidden" name="csrf_token" value="<?= $csrfTokenFormulario ?>">
     <label for="nome_fantasia">Nome fantasia:</label>
     <br>
     <input
@@ -130,7 +137,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         name="descricao"
         id="descricao"
         rows="5"
-        required
     ><?php echo htmlspecialchars($dados["descricao"]); ?></textarea>
     <br><br>
 
@@ -185,5 +191,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </a>
 </p>
 
+    </main>
 </body>
 </html>

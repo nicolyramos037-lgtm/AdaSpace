@@ -1,0 +1,632 @@
+@font-face {
+    font-family: "Caveat Catalogo";
+    src: url('../fonts/caveat-600.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+.sketch-page #adaspace-content {
+    background: #dac8ad;
+    color: #3c2a22;
+}
+
+.sketch-book {
+    width: min(100%, 96rem);
+    margin-inline: auto;
+    border: 1px solid #c5a889;
+    border-radius: .45rem 1.25rem 1.25rem .45rem;
+    background:
+        linear-gradient(to right, transparent 1.05rem, #aa605479 1.05rem 1.15rem, transparent 1.15rem),
+        repeating-linear-gradient(transparent 0 26px, #8e715342 26px 27px),
+        #f5e6c9;
+    box-shadow:
+        inset .4rem 0 #8a5845,
+        .28rem .32rem 0 #ddc6a1,
+        .49rem .56rem 0 #bda078,
+        .72rem .8rem 0 #9b7756;
+    margin-block-end: 1rem;
+}
+
+.sketch-cover {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    grid-template-areas: "copy artwork";
+    align-items: center;
+    gap: 1rem;
+    padding: 1.35rem clamp(1.35rem, 3vw, 2.65rem);
+    border-bottom: 1px solid #c9af91;
+    background: linear-gradient(110deg, #edccaa, #f3dfbe 61%, #dfd5ba);
+    border-radius: .45rem 1.25rem 0 0;
+}
+
+.sketch-lace-sides {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* As pontas espelhadas mantêm o recorte da renda voltado para dentro. */
+.sketch-cover::before,
+.sketch-cover::after,
+.sketch-lace-sides::before,
+.sketch-lace-sides::after {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .65;
+    content: "";
+}
+
+.sketch-cover::before,
+.sketch-cover::after {
+    inset-inline: 1.2rem;
+    height: 1.15rem;
+    background: url('../img/editorial/caderno-renda-horizontal.webp') center top / auto 100% repeat-x;
+}
+
+.sketch-cover::before { top: .2rem; }
+.sketch-cover::after { bottom: .2rem; transform: scaleY(-1); }
+
+.sketch-lace-sides::before,
+.sketch-lace-sides::after {
+    inset-block: 1.15rem;
+    width: 1.15rem;
+    background: url('../img/editorial/caderno-renda-vertical.webp') center / 100% auto repeat-y;
+}
+
+.sketch-lace-sides::before { left: .15rem; transform: scaleX(-1); }
+.sketch-lace-sides::after { right: .15rem; }
+
+.sketch-cover-copy {
+    grid-area: copy;
+    min-width: 0;
+    align-self: center;
+    justify-self: start;
+    text-align: start;
+    font-family: "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+}
+
+.sketch-page .sketch-cover h1 {
+    margin: 0;
+    color: #30251f;
+    font-family: inherit;
+    font-size: clamp(1.25rem, 4.65vw, 4.1rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.065em;
+    overflow-wrap: anywhere;
+}
+
+.sketch-cover-copy > p:last-child {
+    max-width: 49ch;
+    margin: .7rem 0 0;
+    padding-inline-start: .7rem;
+    border-inline-start: 3px solid #81583b;
+    font-size: clamp(.84rem, 1.5vw, 1rem);
+    line-height: 1.6;
+}
+
+.sketch-terminal {
+    grid-area: artwork;
+    justify-self: end;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    align-items: center;
+    gap: .35rem .65rem;
+    justify-items: center;
+    width: min(100%, 33rem);
+    padding: .15rem .5rem .45rem;
+    color: #33284c;
+    font: 700 clamp(.75rem, 2vw, 1rem)/1.2 Consolas, monospace;
+}
+
+.sketch-terminal img {
+    grid-column: 1;
+    display: block;
+    width: clamp(5rem, 12vw, 10rem);
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(.18rem .35rem .1rem #53362d50);
+    transform: rotate(-5deg);
+}
+
+.sketch-terminal-command {
+    grid-column: 1 / -1;
+    justify-self: center;
+    display: inline-block;
+    padding: .25rem .4rem;
+    border-radius: .25rem;
+    background: #362b47;
+    color: #f8e9ce;
+}
+
+.sketch-terminal-command span {
+    display: block;
+    width: 16ch;
+    overflow: hidden;
+    border-inline-end: 2px solid;
+    white-space: nowrap;
+    animation: sketch-type 1.2s steps(16, end) both, sketch-cursor .58s step-end 3;
+}
+
+.sketch-terminal-symbol {
+    position: absolute;
+    inset: auto .15rem 0 auto;
+    padding: .3rem .5rem;
+    border: 2px solid #fff5df;
+    border-radius: .25rem;
+    background: #dccbe5;
+    box-shadow: .12rem .18rem #7d5d68;
+    transform: rotate(9deg);
+    animation: sketch-stamp .44s ease-out .85s both;
+}
+
+/* Glitch Text e Split Text inspiram os movimentos curtos deste bilhete. */
+.sketch-code-note {
+    display: grid;
+    gap: .35rem;
+    justify-self: end;
+    padding: .55rem .9rem .7rem .6rem;
+    border: 1px dashed #745e79;
+    border-radius: .35rem;
+    background: #eadbea;
+    box-shadow: .15rem .2rem #b79ca8;
+    transform: rotate(4deg);
+}
+
+.sketch-code-value {
+    color: #672a52;
+    animation: sketch-glitch .45s steps(1, end) 1.15s both;
+}
+
+.sketch-code-binary {
+    color: #4b3f58;
+    font-size: .85em;
+    letter-spacing: .13em;
+    animation: sketch-binary .5s steps(8, end) 1.55s both;
+}
+
+@keyframes sketch-glitch {
+    20% { transform: translateX(-2px); text-shadow: 2px 0 #537965, -2px 0 #b54d70; }
+    55% { transform: translateX(2px); text-shadow: -2px 0 #537965, 2px 0 #b54d70; }
+}
+
+@keyframes sketch-binary {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+}
+
+@keyframes sketch-type {
+    from { width: 0; }
+}
+
+@keyframes sketch-cursor {
+    50% { border-color: transparent; }
+}
+
+@keyframes sketch-stamp {
+    from { transform: translateY(-.45rem) rotate(-8deg); opacity: .45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sketch-terminal-command span,
+    .sketch-terminal-symbol,
+    .sketch-code-value,
+    .sketch-code-binary {
+        animation: none;
+    }
+}
+
+.sketch-book .sketch-hand {
+    margin: 0;
+    color: #77432c;
+    font: 600 clamp(1.65rem, 3.8vw, 2.55rem)/1.02 "Caveat Catalogo", cursive;
+}
+
+.sketch-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.4rem, 2vw, 1.15rem);
+    pointer-events: none;
+}
+
+.sketch-stickers img {
+    display: block;
+    width: min(18%, 5rem);
+    height: auto;
+    transform: rotate(-9deg);
+    filter: drop-shadow(.12rem .18rem .07rem #5b393340);
+}
+
+.sketch-layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: clamp(1rem, 3.3vw, 2.7rem);
+}
+
+.sketch-index form {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: .7rem;
+    width: 100%;
+    margin: 0;
+    padding: .95rem;
+    border: 1px solid #c7a88a;
+    border-radius: .45rem;
+    background: #f1dabc;
+    box-shadow: .18rem .24rem #d0ac87;
+}
+
+.sketch-index label {
+    display: grid;
+    gap: .2rem;
+    margin: 0;
+    font-size: .86rem;
+    font-weight: 700;
+}
+
+.sketch-index :is(select, input) {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    background: #fff9ee;
+}
+
+.sketch-index summary {
+    min-height: 40px;
+    align-content: center;
+    cursor: pointer;
+    font-size: .88rem;
+}
+
+.sketch-index details label {
+    margin: .35rem 0;
+}
+
+.sketch-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.sketch-moth {
+    position: absolute;
+    top: -1.9rem;
+    right: -.6rem;
+    width: 4.65rem;
+    height: auto;
+    pointer-events: none;
+    transform: rotate(20deg);
+    filter: drop-shadow(.12rem .2rem .08rem #4a30265e);
+}
+
+.sketch-index-stickers {
+    display: grid;
+    justify-items: center;
+    row-gap: .85rem;
+    margin-block-start: .8rem;
+}
+
+.sketch-index-stickers img {
+    display: block;
+    height: auto;
+    filter: drop-shadow(.14rem .2rem .08rem #4a30264c);
+}
+
+.sketch-cat {
+    width: 5.4rem;
+    justify-self: end;
+    margin-inline-end: .6rem;
+    transform: rotate(8deg);
+}
+
+.sketch-ada {
+    width: min(76%, 9.3rem);
+    transform: rotate(-7deg);
+}
+
+.sketch-result-count {
+    margin: 0;
+    color: #624633;
+    font-size: .9rem;
+}
+
+.sketch-topic {
+    margin-block: .4rem 1.6rem;
+}
+
+.sketch-topic h2 {
+    padding-block: .25rem .5rem;
+    border-bottom: 1px dashed #a17d5d;
+    overflow-wrap: anywhere;
+}
+
+.sketch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: .85rem;
+    margin-block-start: .85rem;
+}
+
+.sketch-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid #b29478;
+    border-radius: .55rem;
+    background: #fffaf0;
+    box-shadow: .14rem .18rem #dac5a9;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.sketch-card .sketch-tab {
+    margin: 0;
+    padding: .35rem .85rem;
+    background: #efdbc0;
+    border-bottom: 1px solid #d3b99b;
+    color: #512f21;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.sketch-card[data-format="curso"] .sketch-tab {
+    background: #e1e7d6;
+    border-color: #bfc8ad;
+    color: #32452c;
+}
+
+.sketch-card-body {
+    padding: .8rem .85rem;
+}
+
+.sketch-card-body h3 {
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1.12;
+}
+
+.sketch-card-body p {
+    margin: .45rem 0 0;
+    font-size: .91rem;
+}
+
+.sketch-institution {
+    color: #784c36;
+    font-weight: 700;
+}
+
+.sketch-card footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-top: auto;
+    border-top: 1px dashed #d6bfa6;
+    padding: .15rem .6rem .15rem .85rem;
+    font-size: .82rem;
+}
+
+.sketch-card footer form {
+    margin: 0;
+    padding: 0;
+    width: auto;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+.sketch-card footer button {
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #853d28;
+    font-size: 1.5rem;
+    box-shadow: none;
+}
+
+.sketch-card footer button:hover,
+.sketch-card footer button[aria-pressed="true"] {
+    background: #f2e1cd;
+}
+
+.sketch-empty {
+    background: #fff5e7;
+    padding: 1rem;
+    border: 1px dashed #b29478;
+}
+
+.sketch-end {
+    padding: .45rem clamp(1rem, 3vw, 2.7rem) 1rem;
+}
+
+.sketch-end .sketch-stickers {
+    justify-content: flex-end;
+    padding-block-start: .55rem;
+    border-top: 1px dashed #b29478;
+}
+
+.sketch-end .sketch-stickers img:last-child {
+    width: min(11%, 2.4rem);
+    transform: rotate(9deg);
+}
+
+@media (max-width: 760px) {
+    .sketch-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sketch-index-stickers {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+
+    .sketch-ada {
+        width: 6.15rem;
+    }
+}
+
+@media (max-width: 540px) {
+    .sketch-cover {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: .4rem;
+        padding-inline: 1rem;
+    }
+
+    .sketch-cover .sketch-hand {
+        font-size: 1.3rem;
+    }
+
+    .sketch-cover-copy > p:last-child {
+        padding-inline-start: .45rem;
+        font-size: .78rem;
+        line-height: 1.4;
+    }
+
+    .sketch-terminal {
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: 0;
+        font-size: clamp(.51rem, 1.9vw, .68rem);
+    }
+
+    .sketch-terminal img,
+    .sketch-code-note {
+        justify-self: center;
+    }
+
+    .sketch-code-note {
+        max-width: 100%;
+        padding: .22rem .28rem;
+        row-gap: .12rem;
+        overflow-wrap: anywhere;
+    }
+
+    .sketch-terminal-symbol {
+        top: 44%;
+        bottom: auto;
+        right: 0;
+        padding: .15rem .22rem;
+    }
+}
+/* Capa e páginas pautadas da referência de Aprendizado. */
+body.sketch-page:has(> header.home-topbar) > main#adaspace-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 1.55rem clamp(1.15rem, 2.6vw, 3rem) 1rem;
+    background: #d8c6aa;
+}
+body.sketch-page { background: #d8c6aa; }
+.sketch-book { width: 100%; }
+.sketch-cover {
+    grid-template: "terminal copy computer" auto / minmax(9rem, 1fr) minmax(0, 2.25fr) minmax(8rem, 1fr);
+    min-height: 18.4rem;
+    padding: 3.8rem clamp(1.7rem, 6vw, 7.1rem) 1.55rem;
+}
+.sketch-cover-copy { align-self: end; justify-self: stretch; text-align: center; }
+.sketch-cover h1 img { display: block; width: min(100%, 35.85rem); height: auto; margin-inline: auto; }
+.sketch-animated-title { position: relative; }
+.sketch-title-letters { display: none; }
+
+.sketch-subtitle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.sketch-subtitle-word { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .sketch-animated-title img { opacity: 0; }
+    .sketch-title-letters {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        width: min(100%, 35.85rem);
+        margin-inline: auto;
+    }
+    .sketch-title-letters > span {
+        flex: 0 0 var(--letter-width);
+        background: url("../img/editorial/catalogo-titulo.png") var(--letter-position) center / var(--letter-image) 100% no-repeat;
+        animation: sketch-letter-hop 420ms ease-out calc(var(--letter-order) * 48ms) both;
+    }
+}
+
+@keyframes sketch-letter-hop {
+    from, to { transform: translateY(0); }
+    38% { transform: translateY(-.2em); }
+    70% { transform: translateY(.035em); }
+}
+
+.sketch-cover-copy > p:last-child {
+    max-width: 35ch;
+    margin: 1.2rem auto 0;
+    padding: 0;
+    border: 0;
+    color: #35261e;
+    font-size: clamp(.95rem, 1.4vw, 1.3rem);
+}
+.sketch-terminal {
+    grid-area: terminal;
+    width: min(100%, 14rem);
+    justify-self: center;
+    justify-items: start;
+    align-self: center;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.sketch-terminal-command, .sketch-code-note { justify-self: start; }
+.sketch-code-note { margin-left: .4rem; }
+.sketch-computer {
+    grid-area: computer;
+    display: block;
+    width: min(100%, 9.3rem);
+    height: auto;
+    justify-self: center;
+    filter: drop-shadow(.18rem .26rem .13rem #53362d50);
+}
+.sketch-book .sketch-hand {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 3vw, 2.55rem);
+}
+.sketch-layout { grid-template-columns: minmax(12rem,15rem) minmax(0,1fr); gap: 2.55rem; }
+.sketch-index form { padding: .95rem; border-color: #ebd0b1; border-radius: 1.05rem; background: #efd8bb; }
+.sketch-index form h2 { max-width: 8ch; }
+.sketch-index :is(input,select) { min-height: 44px; }
+.sketch-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin-top: 1.65rem; }
+.sketch-card { padding: 1.25rem 1.4rem 0; border-color: #e7d1b5; border-radius: 1.15rem; background: #fdf8ee; }
+.sketch-card .sketch-tab { padding-block: .45rem; }
+.sketch-card-body { padding-block: .75rem .95rem; }
+.sketch-result-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 850px) {
+    .sketch-layout { gap: 1.2rem; }
+    .sketch-cover { gap: .75rem; padding-inline: 1.65rem; }
+}
+@media (max-width: 680px) {
+    .sketch-cover { grid-template: "copy copy" auto "terminal computer" auto / 1fr 1fr; padding: 1.65rem 1.35rem; min-height: auto; }
+    .sketch-terminal { width: min(100%, 10rem); }
+    .sketch-computer { width: min(100%, 6rem); }
+    .sketch-cover-copy > p:last-child { margin-top: .65rem; }
+    .sketch-layout, .sketch-grid { grid-template-columns: minmax(0,1fr); }
+    .sketch-moth { width: 3.5rem; top: -.85rem; right: .2rem; }
+    .sketch-index form h2 { max-width: none; }
+    .sketch-card { padding-inline: .85rem; }
+}

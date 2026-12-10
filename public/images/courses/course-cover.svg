@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#9B8270" fill-opacity=".2"/>
+    </pattern>
+  </defs>
+  <path fill="#F3E4D9" d="M0 0h640v360H0z"/>
+  <path fill="url(#dots)" d="M0 0h640v360H0z"/>
+  <circle cx="524" cy="72" r="95" fill="#E8C9AE" fill-opacity=".72"/>
+  <circle cx="116" cy="318" r="116" fill="#D8AAA0" fill-opacity=".8"/>
+  <path d="M456 93c22 0 40 18 40 40v88c0 22-18 40-40 40H184c-22 0-40-18-40-40v-88c0-22 18-40 40-40h272Z" fill="#fff" fill-opacity=".68"/>
+  <rect x="214" y="71" width="212" height="176" rx="18" fill="#765849"/>
+  <rect x="231" y="89" width="178" height="130" rx="9" fill="#FFFCF7"/>
+  <circle cx="246" cy="105" r="4" fill="#934B35"/>
+  <circle cx="260" cy="105" r="4" fill="#B69A62"/>
+  <circle cx="274" cy="105" r="4" fill="#89927A"/>
+  <path d="m282 137-18 19 18 18m46-37 18 19-18 18m-17-48-15 58" stroke="#49352D" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M188 271h264" stroke="#765849" stroke-linecap="round" stroke-opacity=".5" stroke-width="9"/>
+  <path d="M253 248v23m135-23v23" stroke="#765849" stroke-linecap="round" stroke-opacity=".5" stroke-width="8"/>
+  <path d="m494 220 9 18 20 3-14 14 3 20-18-10-18 10 4-20-15-14 20-3 9-18Z" fill="#934B35" fill-opacity=".78"/>
+  <path d="m150 78 7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2 7-14Z" fill="#6F5C50" fill-opacity=".62"/>
+</svg>

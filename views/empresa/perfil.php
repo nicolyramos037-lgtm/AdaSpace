@@ -49,14 +49,18 @@ if ($empresa === null) {
 <html lang="pt-BR">
 
 <head>
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/style.css?v=<?= (int) filemtime(__DIR__ . "/../../public/css/style.css") ?>">
+    <link rel="stylesheet" href="/ProjetoConectaTI/ConectaTI/public/css/perfil-interativo.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil da Empresa - ConectaTI</title>
+    <title>Perfil da Empresa - AdaSpace</title>
 </head>
 
-<body>
+<body data-module="empresa" data-page="perfil">
 
 <?php require_once __DIR__ . "/../menu/menu.php"; ?>
+
+    <main class="app-content" id="adaspace-content" tabindex="-1">
 
 <h1>Perfil da Empresa</h1>
 
@@ -64,12 +68,19 @@ if ($empresa === null) {
     <p>
         <img
             src="<?php echo htmlspecialchars($empresa["logo"], ENT_QUOTES, "UTF-8"); ?>"
+            width="128" height="128" style="object-fit: contain"
             alt="Logo de <?php echo htmlspecialchars($empresa["nome_fantasia"], ENT_QUOTES, "UTF-8"); ?>"
         >
     </p>
 <?php endif; ?>
 
 <h2><?php echo htmlspecialchars($empresa["nome_fantasia"]); ?></h2>
+
+<?php
+$socialAlvo = (int) $empresa["id_usuario"];
+require __DIR__ . "/../perfil/_conexao.php";
+?>
+
 
 <p>
     <strong>Razão social:</strong>
@@ -81,10 +92,13 @@ if ($empresa === null) {
     <?php echo htmlspecialchars($empresa["cnpj"]); ?>
 </p>
 
-<p>
-    <strong>Descrição:</strong><br>
-    <?php echo nl2br(htmlspecialchars($empresa["descricao"])); ?>
-</p>
+<?php if (!empty($empresa["segmento"])): ?>
+    <p><strong>Segmento de atuação:</strong> <?= htmlspecialchars($empresa["segmento"]) ?></p>
+<?php endif; ?>
+
+<?php if (!empty($empresa["descricao"])): ?>
+    <p><strong>Descrição:</strong><br><?= nl2br(htmlspecialchars($empresa["descricao"])) ?></p>
+<?php endif; ?>
 
 <p>
     <strong>Telefone:</strong>
@@ -135,5 +149,6 @@ if ($empresa === null) {
     </a>
 </p>
 
+    </main>
 </body>
 </html>

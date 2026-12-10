@@ -1,0 +1,183 @@
+body {
+    margin: 0;
+    background: #f4e7d3;
+    color: #49352d;
+    font-family: Georgia, serif;
+    line-height: 1.5;
+}
+
+.login {
+    display: grid;
+    align-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.login-frame {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    width: 100%;
+    max-width: 1488px;
+    aspect-ratio: 1488 / 810;
+    margin-inline: auto;
+    overflow: hidden;
+}
+
+/* Mantém o recorte da área ilustrada do PNG original. */
+.login-artwork {
+    position: absolute;
+    z-index: -1;
+    top: -4.3011cqw;
+    left: -6.3844%;
+    width: 112.7016%;
+    height: auto;
+    pointer-events: none;
+}
+
+.login-panel {
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    gap: clamp(10px, 2vw, 14px);
+    width: max(40.5%, min(420px, calc(100% - 32px)));
+    min-height: 23.2cqw;
+    margin: 11.55cqw auto 24px;
+    padding: clamp(16px, 2cqw, 32px);
+    border: 1px solid #dfccba;
+    border-radius: 12px;
+    background: #fffcf7;
+    box-shadow: 0 5px 16px #49352d1f;
+}
+
+.login-field {
+    display: grid;
+    gap: 6px;
+}
+
+.login-field label {
+    font-weight: 700;
+}
+
+.login-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #9b8270;
+    border-radius: 7px;
+    background: #fbf6ee;
+    color: inherit;
+    font: inherit;
+}
+
+.login-panel :is(input, button, a):focus-visible {
+    outline: 2px solid #49352d;
+    outline-offset: 3px;
+}
+
+.login-submit {
+    justify-self: start;
+    min-height: 44px;
+    padding: 8px 22px;
+    border: 1px solid #49352d;
+    border-radius: 7px;
+    background: #49352d;
+    color: #fffcf7;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-submit:hover {
+    background: #6f402e;
+}
+
+.login-register {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid #eadcd0;
+    line-height: 1.45;
+}
+
+.login-register a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #49352d;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.login-message {
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid #b96a68;
+    border-radius: 6px;
+    background: #fff1ed;
+    color: #742f30;
+}
+
+.login-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .login-submit {
+        justify-self: stretch;
+    }
+}
+
+.login-panel {
+    border-block-start: 4px double #765849;
+}
+
+.login-panel :is(input, button, a):focus-visible {
+    outline: 2px solid #934b35;
+    outline-offset: 3px;
+}
+
+@media (max-width: 920px), (max-height: 660px) {
+    .login-frame {
+        box-sizing: border-box;
+        display: grid;
+        align-content: start;
+        justify-items: center;
+        min-height: 100svh;
+        padding: 1.5rem 1rem 2rem;
+        aspect-ratio: auto;
+        background: #f6ebdd;
+    }
+
+    .login-frame::after,
+    .login-artwork {
+        display: none;
+    }
+
+    .login-visually-hidden {
+        position: static;
+        width: min(100%, 28rem);
+        height: auto;
+        margin: 0;
+        padding: clamp(4.75rem, 16vw, 8rem) 0 1rem;
+        overflow: visible;
+        clip-path: none;
+        background: url('../img/logo-aquarela.png') center top / auto clamp(4.25rem, 14vw, 7rem) no-repeat;
+        text-align: center;
+        white-space: normal;
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+        line-height: 1.1;
+    }
+
+    .login-panel {
+        width: min(100%, 28rem);
+        min-height: 0;
+        margin: 0 auto;
+        padding: 1.25rem;
+    }
+}
